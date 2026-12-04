@@ -69,7 +69,7 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
   <div class="card nn-calc-card">
     <div class="row">
       <div class="field"><label for="miles">Business miles driven (2026)</label><input id="miles" type="number" value="12000" min="0"><div class="hint">Total miles driven for business purposes this year.</div></div>
-      <div class="field"><label for="rate">IRS standard rate ($ / mile)</label><input id="rate" type="number" value="0.70" step="0.01" min="0"><div class="hint">2026 IRS rate — verify the current rate at irs.gov before filing.</div></div>
+      <div class="field"><label for="rate">IRS standard rate ($ / mile)</label><input id="rate" type="number" value="0.76" step="0.01" min="0"><div class="hint">2026 IRS rate — verify the current rate at irs.gov before filing.</div></div>
     </div>
     <button class="btn" onclick="calc()">Calculate deduction</button>
     <div class="nn-actions no-print" data-nn-actions>
@@ -95,7 +95,11 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
   </div>
 <div class="nn-ad" data-w="300" data-h="250"><div class="nn-ad-label">Advertisement</div><a class="nn-house" href="../calculators.html"><strong>Monster Calculator — every calculator, free</strong><span>The mega-library: money, home, health &amp; everyday math. No signup, ever →</span></a></div>
 
-  <div class="card">
+  <div class="card nn-quick-answer">
+<h2>The short answer: the 2026 IRS mileage rates</h2>
+<p><strong>Business: 76&cent; per mile for miles driven July&ndash;December 2026</strong> (the IRS raised it mid-year from 72.5&cent;, which covers January&ndash;June 2026 miles). Medical and qualifying moving miles: 23.5&cent; (20.5&cent; in the first half). Charitable miles: 14&cent; all year. Driving for 2025? The 2025 business rate was 70&cent;. Rates per IRS Notice 2026-10 and Announcement 2026-11 — the rate field above starts at $0.76; change it to match the period your miles were driven.</p>
+</div>
+<div class="card">
     <h2>How it works</h2>
     <p style="color:var(--muted)">The IRS lets you deduct a fixed amount per business mile instead of tracking actual car expenses: <strong>deduction = business miles × standard mileage rate</strong>. The "tax saved" row multiplies the deduction by a 22% marginal rate to show the rough cash value — adjust for your own bracket.</p>
     <div class="note">Estimates only — not tax advice. Confirm the current IRS standard mileage rate at irs.gov before filing.</div>
@@ -104,8 +108,8 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
 
   <div class="card">
     <h2>Formula &amp; worked example</h2>
-    <p><strong>Formula:</strong> Deduction = business miles × the per-mile rate. The rate field starts at $0.70 a mile — edit it if your rate differs. The estimated tax saving alongside assumes a 22% marginal bracket: deduction × 22%.</p>
-    <p><strong>Worked example:</strong> Drive 12,000 business miles at $0.70 a mile and the deduction is $8,400 — an estimated $1,848 of tax saved at 22%.</p>
+    <p><strong>Formula:</strong> Deduction = business miles × the per-mile rate. The rate field starts at $0.76 a mile — the IRS business rate for July–December 2026 (it was $0.725 for January–June 2026) — edit it if your rate differs. The estimated tax saving alongside assumes a 22% marginal bracket: deduction × 22%.</p>
+    <p><strong>Worked example:</strong> Drive 12,000 business miles in the second half of 2026 at $0.76 a mile and the deduction is $9,120 — an estimated $2,006 of tax saved at 22%.</p>
   </div>
 
 
@@ -116,14 +120,14 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
 
   <div class="card">
     <h2>How to use it, step by step</h2>
-    <ol><li>Total your business miles for the year from your mileage log — business trips only, not the home-to-regular-workplace commute.</li><li>Check the rate field: it starts at $0.70 a mile, the rate the page labels as the 2026 IRS standard rate; edit it if you are working a different year.</li><li>Click Calculate deduction to see the deduction amount.</li><li>Read the tax-saved line as a rough value only — the tool assumes a 22% marginal rate for that row, so adjust your expectations to your own bracket.</li></ol>
+    <ol><li>Total your business miles for the year from your mileage log — business trips only, not the home-to-regular-workplace commute.</li><li>Check the rate field: it starts at $0.76 a mile, the IRS business rate for July–December 2026; edit it if you are working a different year.</li><li>Click Calculate deduction to see the deduction amount.</li><li>Read the tax-saved line as a rough value only — the tool assumes a 22% marginal rate for that row, so adjust your expectations to your own bracket.</li></ol>
     <h3>What the inputs mean</h3>
-    <table style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr style="text-align:left;border-bottom:2px solid var(--border-strong)"><th style="padding:8px">Input</th><th style="padding:8px">What it is</th><th style="padding:8px">Typical values</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 8px"><strong>Business miles driven</strong></td><td style="padding:6px 8px">Total miles driven for business purposes in the year</td><td style="padding:6px 8px">Occasional client trips: hundreds; full-time driving work: 20,000+</td></tr><tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 8px"><strong>IRS standard rate</strong></td><td style="padding:6px 8px">The per-mile rate the deduction is multiplied by</td><td style="padding:6px 8px">Starts at $0.70 per mile, labelled on the page as the 2026 rate — verify at irs.gov before filing</td></tr></tbody></table>
+    <table style="width:100%;border-collapse:collapse;font-size:.95rem"><thead><tr style="text-align:left;border-bottom:2px solid var(--border-strong)"><th style="padding:8px">Input</th><th style="padding:8px">What it is</th><th style="padding:8px">Typical values</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 8px"><strong>Business miles driven</strong></td><td style="padding:6px 8px">Total miles driven for business purposes in the year</td><td style="padding:6px 8px">Occasional client trips: hundreds; full-time driving work: 20,000+</td></tr><tr style="border-bottom:1px solid var(--border)"><td style="padding:6px 8px"><strong>IRS standard rate</strong></td><td style="padding:6px 8px">The per-mile rate the deduction is multiplied by</td><td style="padding:6px 8px">Starts at $0.76 per mile (IRS business rate, July–December 2026; $0.725 for January–June 2026) — verify at irs.gov before filing</td></tr></tbody></table>
   </div>
 
   <div class="card">
     <h2>Another worked example</h2>
-    <p>A self-employed tradesperson who logged 8,750 business miles, at the $0.70 per-mile rate the tool starts with, gets an estimated deduction of $6,125. At the 22% marginal rate the tool assumes for its savings row, that deduction is worth about $1,348 of tax saved — a deduction lowers the income you are taxed on; it is not $6,125 back in your pocket.</p>
+    <p>A self-employed tradesperson who logged 8,750 business miles driven in the second half of 2026, at the $0.76 per-mile rate the tool starts with, gets an estimated deduction of $6,650. At the 22% marginal rate the tool assumes for its savings row, that deduction is worth about $1,463 of tax saved — a deduction lowers the income you are taxed on; it is not $6,125 back in your pocket.</p>
   </div>
 
   <div class="card faq">
