@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator API — mortgage, loan, compound, tip, percentage and BMI math by API</title>
+<meta name="description" content="About Monster Calculator — a free library of 175+ browser-based calculators with the math explained, checked against independently computed results.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="assets/site.webmanifest">
+<link rel="canonical" href="https://monstercalculator.org/about.html">
+<script>/* FLEET-SHELL-GATE (SITE-CONTRACT §3.1): web ad tags NEVER load inside the native app shell. Head-time signals: window.__NATIVE_SHELL__ + the FleetShell UA token. assets/ads.js re-checks every signal (incl. the ShellAds bridge) before any unit is filled. */
+if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgent||''))){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8058544460943611';s.setAttribute('crossorigin','anonymous');document.head.appendChild(s);}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img class="brand-icon" src="assets/icon-192.png" alt="Monster Calculator logo" width="28" height="28">Monster <span>Calculator</span></a>
+    <nav><a href="calculators.html">Calculators</a>
+      <a href="tools/mortgage-calculator.html">Mortgage</a>
+      <a href="tools/percentage-calculator.html">Percentage</a></nav>
+  </div>
+</header>
+<main><section style="max-width:820px;margin:0 auto;padding:24px 16px;line-height:1.65">
+<h1>Calculator API</h1>
+<p>The fleet's canonical calculator math as a compute API — the same verified math that powers every calculator on this site, callable from your product. Endpoints: mortgage, loan, compound interest, tip, percentage and BMI.</p>
+<h2>Endpoints</h2>
+<p>Base URL: <code>https://api.aisearcher.net/mc-calc-api/v1</code> — POST with a JSON body and an <code>X-API-Key</code> header.</p>
+<ul>
+<li><code>POST /calc/mortgage</code> — {principal, rate, years} → monthly, total paid, total interest</li>
+<li><code>POST /calc/loan</code> — same shape, general-purpose loans</li>
+<li><code>POST /calc/compound</code> — {principal, rate, years, compounds_per_year}</li>
+<li><code>POST /calc/tip</code> — {bill, tip_percent, people}</li>
+<li><code>POST /calc/percentage</code> — {mode: of|change|share, ...}</li>
+<li><code>POST /calc/bmi</code> — {weight_kg, height_m}</li>
+</ul>
+<p>Example: <code>curl -X POST -H "X-API-Key: YOUR_KEY" -d '{"principal":320000,"rate":7.21,"years":30}' https://api.aisearcher.net/mc-calc-api/v1/calc/mortgage</code> → monthly 2174.29, total interest 462744.02.</p>
+<h2>Plans</h2>
+<p><strong>Free key</strong> — 100 calls/month, issued by email through the contact page.</p>
+<p><strong>Pro key</strong> — 10,000 calls/month, commercial use included. $15/month or $150/year (two months free).</p>
+<p><a href="https://buy.stripe.com/4gM6oI3SYerGdscaPDdUY0K" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#635bff;color:#fff;text-decoration:none;font-weight:700;margin-right:10px">Go Pro — $15/month</a><a href="https://buy.stripe.com/14AaEYblqgzO87S9LzdUY0L" style="display:inline-block;padding:12px 22px;border-radius:10px;border:2px solid #635bff;color:#635bff;text-decoration:none;font-weight:700">Go Pro — $150/year</a></p>
+<p style="font-size:.9em;opacity:.75">Your Pro key is emailed after checkout. Keys are stored hashed; quotas reset monthly.</p>
+<p>Need the directory instead? See the <a href="api.html">Directory API</a>.</p>
+</section></main>
+<footer class="site-footer"><div class="wrap"><div>© 2026 Monster Calculator</div><div><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="index.html">All tools</a> · <a href="calculators.html">Calculators</a> · <a href="embed.html">Embed</a> · <a href="partnerships.html">Partnerships</a> · <a href="creator-roi-calculators.html">Creator ROI</a></div></div></footer>
+<script src="assets/track.js"></script>
+<script>if(window.self===window.top&&!/[?&]embed=1/.test(location.search)&&!window.__NATIVE_SHELL__&&!(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.ShellAds)&&!/FleetShell\/1\.0\.0/.test(navigator.userAgent)){var s=document.createElement("script");s.async=true;s.src="https://api.aisearcher.net/house-ads/bar.js";document.body.appendChild(s);}</script>
+</body>
+</html>
