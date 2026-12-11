@@ -2660,3 +2660,13 @@ h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
 }
 /* house promo box: max-height 120px clipped its second line at phone width */
 .nn-house { max-height: none; }
+
+/* --- v3.2 (2026-12-11): results panel goes fully opaque ---
+   97% translucency still ghosted bold hero text through the blur.
+   The panel keeps the glass look via gradient + border + shadow;
+   the bar itself stays translucent glass. */
+.uni-results {
+  background: linear-gradient(165deg, var(--teal-dark), var(--teal-darker));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
