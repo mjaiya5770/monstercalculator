@@ -2647,3 +2647,16 @@ h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
   html.uni-on .site-header { top: 50px; }
   .card, .nn-calc-card { border-radius: 16px; }
 }
+
+/* --- v3.1 fixes from rendered QA (2026-12-11) --- */
+/* the header carries z-index 900: the universal bar must sit above it or
+   the results dropdown hides behind the header */
+.uni-search { z-index: 3000; }
+/* results must read solid: page text was bleeding through at 94% */
+.uni-results {
+  background: color-mix(in srgb, var(--teal-darker) 97%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+/* house promo box: max-height 120px clipped its second line at phone width */
+.nn-house { max-height: none; }
