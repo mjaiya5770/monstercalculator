@@ -1,0 +1,37 @@
+{
+ "generated": "2026-12-16T05:41:12Z",
+ "rates": {
+  "mortgage_30y_fixed": {
+   "value_pct": 7.23,
+   "as_of": "2026-12-10",
+   "age_days": 6,
+   "source": "Freddie Mac PMMS via FRED",
+   "series": "MORTGAGE30US",
+   "sane": true
+  },
+  "mortgage_15y_fixed": {
+   "value_pct": 6.51,
+   "as_of": "2026-12-10",
+   "age_days": 6,
+   "source": "Freddie Mac PMMS via FRED",
+   "series": "MORTGAGE15US",
+   "sane": true
+  },
+  "treasury_10y": {
+   "value_pct": 4.86,
+   "as_of": "2026-12-14",
+   "age_days": 2,
+   "source": "US Treasury 10Y via FRED",
+   "series": "DGS10",
+   "sane": true
+  },
+  "fed_funds": {
+   "value_pct": 3.88,
+   "as_of": "2026-11-01",
+   "age_days": 45,
+   "source": "Federal Funds Effective via FRED",
+   "series": "FEDFUNDS",
+   "sane": true
+  }
+ }
+}
