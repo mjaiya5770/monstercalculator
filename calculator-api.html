@@ -48,7 +48,27 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
 </ul>
 </div>
 <h2>Plans</h2>
-<p><strong>Free key</strong> — 100 calls/month, issued by email through the contact page.</p>
+<p><strong>Free key</strong> — 100 calls/month, issued instantly: enter your email and your key appears right here.</p>
+<form id="nnFreeKey" style="margin:10px 0 4px">
+<label for="nnFreeKeyEmail">Email for your free key</label>
+<input id="nnFreeKeyEmail" type="email" required placeholder="you@example.com" style="margin:4px 8px 4px 0">
+<button type="submit">Get my free key</button>
+<p id="nnFreeKeyOut" aria-live="polite"></p>
+</form>
+<script>
+document.getElementById('nnFreeKey').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var out = document.getElementById('nnFreeKeyOut');
+  out.textContent = 'Issuing your key...';
+  try {
+    var r = await fetch('https://api.aisearcher.net/mc-calc-api/v1/keys/free', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: document.getElementById('nnFreeKeyEmail').value})});
+    var j = await r.json();
+    if (r.status === 201) { out.innerHTML = 'Your free key - save it now, it is shown only once: <code>' + j.api_key + '</code>'; }
+    else if (r.status === 409) { out.textContent = 'A free key was already issued for this email and is shown only once. If you lost it, ask for a reissue through the contact page.'; }
+    else { out.textContent = 'Something went wrong - check the email address and try again.'; }
+  } catch (err) { out.textContent = 'Network error - please try again.'; }
+});
+</script>
 <p><strong>Pro key</strong> — 10,000 calls/month, commercial use included. $15/month or $150/year (two months free).</p>
 <p><a href="https://buy.stripe.com/4gM6oI3SYerGdscaPDdUY0K" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#635bff;color:#fff;text-decoration:none;font-weight:700;margin-right:10px">Go Pro — $15/month</a><a href="https://buy.stripe.com/14AaEYblqgzO87S9LzdUY0L" style="display:inline-block;padding:12px 22px;border-radius:10px;border:2px solid #635bff;color:#635bff;text-decoration:none;font-weight:700">Go Pro — $150/year</a></p>
 <p style="font-size:.9em;opacity:.75">Your Pro key is emailed after checkout. Keys are stored hashed; quotas reset monthly.</p>
