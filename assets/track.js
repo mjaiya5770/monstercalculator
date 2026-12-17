@@ -284,3 +284,13 @@ if ('serviceWorker' in navigator) {
     if (faq) main.insertBefore(div, faq); else main.appendChild(div);
   } catch (e) { /* never break the page */ }
 })();
+/* SAT-BEACON (ranking pilot 2026-12-16) */
+(function(){var s=performance.now(),i=null,t=null,f=0;
+function m(){if(i===null)i=Math.round(performance.now()-s)}
+["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,m,{once:true,passive:true})});
+window.__sat=function(n){t=String(n).slice(0,32);m()};
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a"):null;if(a&&a.host&&a.host!==location.host){if(!t)t="outbound";m()}},true);
+function send(){if(f)return;f=1;var d={p:location.href.split("#")[0],r:document.referrer||"",i:i,t:t,d:Math.round(performance.now()-s),m:innerWidth<600?"mobile":innerWidth<1024?"tablet":"desktop"};
+if(navigator.sendBeacon)navigator.sendBeacon("https://api.aisearcher.net/beacon/collect",JSON.stringify(d))};
+addEventListener("pagehide",send);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")send()})})();

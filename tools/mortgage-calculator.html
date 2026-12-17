@@ -214,7 +214,7 @@ function p2PinMetrics(){if(!P2LAST)return null;return [
   {label:'Monthly payment',raw:P2LAST.total,display:fmt(P2LAST.total),kind:'money'},
   {label:'Total interest',raw:P2LAST.totInt,display:fmt(P2LAST.totInt),kind:'money'},
   {label:'Payoff in',raw:P2LAST.n,display:P2LAST.n+' payments',kind:'months'}];}
-function calc(){
+function calc(){window.__sat&&__sat('calculate');
   const price=+document.getElementById('price').value||0,
         ratePct=+document.getElementById('rate').value||0,
         rate=ratePct/100/12,
