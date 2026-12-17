@@ -127,7 +127,7 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
 
     <div class="row">
       <div class="field"><label for="platform">Platform</label><select id="platform">
-        <option value="yt" selected>YouTube video</option><option value="tt">TikTok video</option><option value="ig">Instagram post / reel</option></select></div>
+        <option value="1" selected>YouTube video (×1.0)</option><option value="0.5">TikTok video (×0.5)</option><option value="0.8">Instagram post / reel (×0.8)</option></select></div>
       <div class="field"><label for="views">Average views per post</label><input id="views" type="number" value="50000" min="0" step="any"></div>
     </div>
     <div class="row">
@@ -255,9 +255,9 @@ function money0(n){return '$'+fmt0(Math.round(n));}
 function ceilg(x){return Math.ceil(x-1e-9);}
 
 /*PURE-BEGIN*/
-function sponsorCalc(views,nicheMult,typeMult,engPct,usagePct){
+function sponsorCalc(views,nicheMult,typeMult,engPct,usagePct,platformMult){
   var adj=engPct>5?1.15:(engPct<2?0.85:1);
-  var base=views/1000*nicheMult*typeMult*adj*(1+usagePct);
+  var base=views/1000*nicheMult*typeMult*adj*(1+usagePct)*(platformMult||1);
   return {low:base*20,mid:base*25,high:base*35,adj:adj};
 }
 /*PURE-END*/
@@ -275,7 +275,7 @@ function sigRailHTML(lo,mid,hi,fmtFn){var span=(hi*1.08)-(lo*0.92);if(!(span>0))
 function sigLadderHTML(steps,note){var h='<div class="sig-ladder">';for(var i=0;i<steps.length;i++){var s=steps[i];h+='<div class="sig-lstep"><span class="sig-lstep-main"><span class="sig-dot s-'+(i%4===0?'a':i%4===1?'b':i%4===2?'c':'d')+'"></span>'+s[0]+'</span><strong>'+s[1]+'</strong></div>';if(s[2]){h+='<div class="sig-lstep-sub">'+s[2]+'</div>';}}h+='</div>';if(note){h+='<p class="sig-note">'+note+'</p>';}return h;}
 
 function calc(){
-  var r=sponsorCalc(Math.max(0,v('views')),+sv('niche'),+sv('ctype'),Math.max(0,v('eng')),+sv('usage'));
+  var r=sponsorCalc(Math.max(0,v('views')),+sv('niche'),+sv('ctype'),Math.max(0,v('eng')),+sv('usage'),+sv('platform'));
   document.getElementById('rMain').textContent=money0(r.mid)+' per post';
   document.getElementById('verdict').textContent='For '+fmt0(v('views'))+' average views, the defensible range is '+money0(r.low)+'–'+money0(r.high)+' with a '+money0(r.mid)+' mid. '+(r.adj>1?'Your engagement earns the +15% attention bonus.':(r.adj<1?'Your engagement applies the −15% adjustment — growing real comments is worth more than growing views here.':'Your engagement sits in the neutral band.'));
   document.getElementById('rows').innerHTML=row('Low (walk-away floor)',money0(r.low))+row('Mid (opening ask)',money0(r.mid))+row('High (premium / Q4 / exclusivity)',money0(r.high))
