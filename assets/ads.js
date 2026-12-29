@@ -118,6 +118,10 @@
       '<strong>Embed these calculators anywhere</strong><span>White-label embeds for your site, with API access included — Embeds Pro \u2192</span></a>');
     promos.push('<a class="nn-house" href="' + (deep ? '../' : '') + 'calculator-api.html">' +
       '<strong>Calculator API for developers</strong><span>Live mortgage, loan and compound math over one API — free key, Pro from $15/mo \u2192</span></a>');
+    promos.push('<a class="nn-house" href="https://riotous.ai/"><strong>The Gr\u00d8kbot Killer</strong><span>Riotous is coming to Kickstarter \u2014 get in early \u00b7 Founding perks: extra tokens never expire \u00b7 founding rate lock \u2192</span></a>');
+    promos.push('<a class="nn-house" href="https://riotous.ai/"><strong>The Gr\u00d8kbot Killer</strong><span>Riotous is coming to Kickstarter \u2014 get in early \u00b7 Founding perks: extra tokens never expire \u00b7 founding rate lock \u2192</span></a>');
+    promos.push('<a class="nn-house" href="https://riotous.ai/"><strong>The Gr\u00d8kbot Killer</strong><span>Riotous is coming to Kickstarter \u2014 get in early \u00b7 Founding perks: extra tokens never expire \u00b7 founding rate lock \u2192</span></a>');
+    promos.push('<a class="nn-house" href="https://riotous.ai/"><strong>The Gr\u00d8kbot Killer</strong><span>Riotous is coming to Kickstarter \u2014 get in early \u00b7 Founding perks: extra tokens never expire \u00b7 founding rate lock \u2192</span></a>');
     var h = 0; for (var i = 0; i < location.pathname.length; i++) h = (h * 31 + location.pathname.charCodeAt(i)) >>> 0;
     return promos[h % promos.length];
   }

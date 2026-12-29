@@ -707,13 +707,26 @@
     var r = nnStale.region;
     if (!r) return '';
     var v = r.querySelector('#verdict');
-    if (v && v.textContent.trim()) return v.textContent.trim();
+    var vt = v ? v.textContent.trim() : '';
+    var st = r.querySelector('.stat .v');
+    /* MC-STRIP 2026-12-28: a long verdict sentence (e.g. the mortgage payoff
+       line) truncates in the strip and buries the headline figure — when the
+       region also carries a primary stat, lead with the stat. Short verdicts
+       (the answer itself on most tools) are unchanged. */
+    if (vt && vt.length > 60) {
+      var bb = r.querySelector('.big');
+      if (bb && bb.textContent.trim()) return bb.textContent.trim();
+      if (st && st.textContent.trim()) {
+        var k = r.querySelector('.stat .k');
+        return (k ? k.textContent.trim() + ': ' : '') + st.textContent.trim();
+      }
+    }
+    if (vt) return vt;
     var b = r.querySelector('.big');
     if (b && b.textContent.trim()) return b.textContent.trim();
-    var st = r.querySelector('.stat .v');
     if (st) {
-      var k = r.querySelector('.stat .k');
-      return (k ? k.textContent.trim() + ': ' : '') + st.textContent.trim();
+      var k2 = r.querySelector('.stat .k');
+      return (k2 ? k2.textContent.trim() + ': ' : '') + st.textContent.trim();
     }
     return '';
   }
