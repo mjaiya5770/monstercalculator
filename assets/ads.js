@@ -110,6 +110,8 @@
      and this site's product offers, chosen deterministically per page so
      every page is stable and both get catalogue-wide coverage. */
   function houseHTML() {
+    /* RIOTOUS-ALL (Dec 29, Mundeep direct order): every house seat on every page carries the Riotous ad while the flood runs; own-product promos resume when the campaign launches. */
+    return '<a class="nn-house" href="https://riotous.ai/"><strong>The Gr\u00d8kbot Killer</strong><span>Riotous is coming to Kickstarter \u2014 get in early \u00b7 Founding perks: extra tokens never expire \u00b7 founding rate lock \u2192</span></a>';
     var deep = /\/(tools|guides)\//.test(location.pathname);
     var promos = [houseHTML0()];
     promos.push('<a class="nn-house" href="' + (deep ? '../' : '') + 'api.html">' +
